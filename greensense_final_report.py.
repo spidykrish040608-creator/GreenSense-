@@ -1,0 +1,35 @@
+import sqlite3
+
+db = sqlite3.connect("greensense.db")
+cursor = db.cursor()
+
+cursor.execute("""
+SELECT
+COUNT(*),
+AVG(temperature),
+AVG(humidity),
+AVG(soil_moisture)
+FROM sensor_data
+""")
+
+result = cursor.fetchone()
+
+print("================================")
+print("       GREENSENSE REPORT")
+print("================================")
+
+print("Total Sensor Readings:", result[0])
+print("Average Temperature:", round(result[1], 2))
+print("Average Humidity:", round(result[2], 2))
+print("Average Soil Moisture:", round(result[3], 2))
+
+if result[3] < 40:
+    print("Soil Status: Low")
+else:
+    print("Soil Status: Sufficient")
+
+print("Graph: greensense_graph.png")
+print("================================")
+print("Project Report Generated!")
+
+db.close()

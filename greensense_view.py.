@@ -1,0 +1,22 @@
+import sqlite3
+
+db = sqlite3.connect("greensense.db")
+cursor = db.cursor()
+
+cursor.execute("SELECT * FROM sensor_data")
+
+readings = cursor.fetchall()
+
+print("GREEN SENSE SENSOR REPORT")
+print("-------------------------")
+
+for row in readings:
+    print("ID:", row[0])
+    print("Temperature:", row[1])
+    print("Humidity:", row[2])
+    print("Soil Moisture:", row[3])
+    print("-------------------------")
+
+print("Total readings:", len(readings))
+
+db.close()

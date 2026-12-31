@@ -1,0 +1,23 @@
+import sqlite3
+
+db = sqlite3.connect("greensense.db")
+cursor = db.cursor()
+
+cursor.execute("""
+SELECT AVG(soil_moisture)
+FROM sensor_data
+""")
+
+average = cursor.fetchone()[0]
+
+print("GREEN SENSE SOIL STATUS")
+print("-----------------------")
+print("Average Soil Moisture:", average)
+
+if average < 40:
+    print("Status: Soil moisture is low")
+    print("Suggestion: Check whether watering is needed.")
+else:
+    print("Status: Soil moisture is sufficient")
+
+db.close()
